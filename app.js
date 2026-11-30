@@ -268,9 +268,13 @@ async function loadDay(date) {
     picks = picks.map(it => ({ ...it, note: com.notes?.[it.id] || it.note,
       cons: com.consolidation?.[it.id], fignote: com.figure_notes?.[it.id] }));
   }
-  picks = picks.filter(it => it.fig);                       // figure-only feed
-  const pickIds = new Set(picks.map(p => p.id));
-  const more = [...day.picks, ...(day.more || [])].filter(it => it.fig && !pickIds.has(it.id));
+  // Figure-only feed. Top picks always holds 10: any pick without a figure is
+  // replaced by the best remaining figure paper from "Worth a look".
+  picks = picks.filter(it => it.fig);
+  let pickIds = new Set(picks.map(p => p.id));
+  let more = [...day.picks, ...(day.more || []), ...(day.shortlist || [])]
+    .filter((it, i, arr) => it.fig && !pickIds.has(it.id) && arr.findIndex(x => x.id === it.id) === i);
+  while (picks.length < 10 && more.length) picks.push(more.shift());
   return { day, com, picks, more };
 }
 
