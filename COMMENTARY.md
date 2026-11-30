@@ -45,7 +45,7 @@ corrections) that slipped through.
 
 `fundamentals` in `data/latest.json` lists ~25 papers that rules nominated as
 possibly foundational. Rules only see words like "theory" and "universal", so
-most nominees are false positives. Choose **0–5** that genuinely change the
+most nominees are false positives. Every candidate has a key figure. Choose **0–5** that genuinely change the
 foundations a field rests on: a new principle, an overturned assumption, a
 unification, a proof that settles a framing question, a mechanism that
 explains *why* rather than *what*. Expansion (applying a known idea somewhere
@@ -81,7 +81,7 @@ forcing one.
   `question` (what they asked), `approach` (how), `finding` (the result, with
   numbers where the abstract gives them), `implication` (what it changes).
   Work only from the title, abstract and figure caption.
-- `figure_notes[id]`: only for picks that have a `fig` object. 30–60 words
+- `figure_notes[id]`: for every pick (the feed is figure-only, so every shortlisted paper has a `fig` object). 30–60 words
   walking the reader through what the figure shows and how to read it, based
   on its caption. This is the paper explained through its key visual.
 
@@ -129,5 +129,5 @@ forcing one.
 - Every id in `order` has a note.
 - `fundamentals.order` has 0–5 ids, all present in the `fundamentals` list, each with a note.
 - `foundation` is null, or its `built_from` ids all appear in today's file.
-- Every id in `order` has a `consolidation`; `figure_notes` only for picks with `fig`.
+- Every id in `order` has a `consolidation` and a `figure_notes` entry.
 - The file parses as JSON.

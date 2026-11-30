@@ -268,8 +268,9 @@ async function loadDay(date) {
     picks = picks.map(it => ({ ...it, note: com.notes?.[it.id] || it.note,
       cons: com.consolidation?.[it.id], fignote: com.figure_notes?.[it.id] }));
   }
+  picks = picks.filter(it => it.fig);                       // figure-only feed
   const pickIds = new Set(picks.map(p => p.id));
-  const more = [...day.picks, ...(day.more || [])].filter(it => !pickIds.has(it.id));
+  const more = [...day.picks, ...(day.more || [])].filter(it => it.fig && !pickIds.has(it.id));
   return { day, com, picks, more };
 }
 
@@ -297,7 +298,7 @@ async function renderToday(date) {
     more.forEach(it => main.append(card(it, { compact: true })));
   }
   store.set("views", views);
-  if (!date) startDeepPool();
+  if (!date) startFigureStream(() => true, `<div class="caught"><b>You're caught up.</b>Today's picks are done. Below: more papers with key figures from the last 30 days.</div>`);
   else main.insertAdjacentHTML("beforeend", `<div class="caught"><b>End of ${fmtDate(day.date)}</b></div>`);
 }
 
@@ -408,7 +409,7 @@ async function renderFund() {
     main.insertAdjacentHTML("beforeend", `<section class="foundation"><div class="kicker">Foundation</div><p style="color:var(--dim)">Today's foundation hasn't been written yet. Claude writes it each morning with the commentary.</p></section>`);
   }
 
-  const cands = day?.fundamentals || [];
+  const cands = (day?.fundamentals || []).filter(it => it.fig);
   const fnotes = com?.fundamentals?.notes || {};
   const fOrder = (com?.fundamentals?.order || []).filter(id => cands.some(c => c.id === id));
   const chosen = fOrder.length ? fOrder.map(id => cands.find(c => c.id === id)) : [];
@@ -424,17 +425,14 @@ async function renderFund() {
   if (!cands.length && !up) main.insertAdjacentHTML("beforeend", `<div class="empty">No fundamentals scanned yet. They arrive with the next daily run.</div>`);
 
   store.set("views", views);
-  startDeepPool({
-    journals: CFG.journals.filter(j => j.f || j.t === 3),
-    modes: ["foundation", "modern", "foundation", "review"],
-    intro: `<div class="caught"><b>Foundational classics</b>Endless papers that built today's foundations, from theory-oriented journals and flagships.</div>`,
-  });
+  startFigureStream(it => (it.fs || 0) >= 8, `<div class="caught"><b>More foundational candidates</b>Papers with key figures from the last 30 days that the rules flagged as possibly foundational.</div>`);
 }
 
 /* ----------------------------------------------------------- domains --- */
 let DOMIDX = null;
 async function renderDomains(dom) {
   stopPool();
+  if (dom === "Food industry") return renderFood();
   main.innerHTML = `<div class="loader">Loading…</div>`;
   if (!DOMIDX) { try { DOMIDX = await getJSON("data/domains.json", { cache: "no-store" }); } catch { DOMIDX = { domains: {} }; } }
   const doms = Object.keys(CFG.domains);
@@ -479,7 +477,7 @@ async function renderFood() {
   try { day = await getJSON("data/latest.json", { cache: "no-store" }); } catch {}
   try { work = await getJSON("data/work.json", { cache: "no-store" }); } catch {}
   if (!DOMIDX) { try { DOMIDX = await getJSON("data/domains.json", { cache: "no-store" }); } catch { DOMIDX = { domains: {} }; } }
-  main.innerHTML = `<section class="foundation" style="border-top-color:${CFG.domains["Food industry"] || "var(--ink)"}">
+  main.innerHTML = `<a class="back" href="#domains">← All domains</a><section class="foundation" style="border-top-color:${CFG.domains["Food industry"] || "var(--ink)"}">
       <div class="kicker">Food industry</div>
       <h2>Poultry, food safety and microbiology</h2>
       <p>New research from the poultry and food-safety journals, the latest UK guidance and FSA alerts, and the standards you work to.</p></section>`;
@@ -519,6 +517,33 @@ async function renderFood() {
     modes: ["recent", "review", "classic", "wild"],
     intro: `<div class="caught"><b>More from the food-safety journals</b>Endless papers: recent standouts, reviews and classics.</div>`,
   });
+}
+
+/* ------------------------------------------------------ figure stream --- */
+/* Endless stream of papers that have a key figure (data/figures.json,
+   rolling 30 days). Replaces the text-only deep pool on Today and Fundamentals. */
+let FIGARCH = null;
+function startFigureStream(keep, intro) {
+  main.insertAdjacentHTML("beforeend", `${intro}<div id="pool"></div><div class="loader" id="poolSentinel">…</div>`);
+  pool = { on: true, busy: false, i: 0, dead: false, io: null, journals: null, modes: MODES, fig: true, keep };
+  pool.io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) loadFigureStream(); }, { rootMargin: "800px" });
+  pool.io.observe($("#poolSentinel"));
+}
+async function loadFigureStream() {
+  if (!pool.on || pool.busy || pool.dead) return;
+  pool.busy = true;
+  if (!FIGARCH) { try { FIGARCH = (await getJSON("data/figures.json", { cache: "no-store" })).items || []; } catch { FIGARCH = []; } }
+  const next = FIGARCH.filter(it => it.fig && pool.keep(it) && !shownIds.has(it.id)).slice(0, 8);
+  const box = $("#pool");
+  next.forEach(it => box.append(card(it, { compact: true })));
+  store.set("views", views);
+  if (next.length < 8) {
+    pool.dead = true;
+    $("#poolSentinel").innerHTML = next.length || box.children.length ? "That's every paper with a figure from the last 30 days." : "No more papers with figures yet. The archive fills up over the coming days.";
+  }
+  pool.busy = false;
+  const sEl = $("#poolSentinel");
+  if (!pool.dead && sEl && sEl.getBoundingClientRect().top < innerHeight + 800) setTimeout(loadFigureStream, 50);
 }
 
 /* ---------------------------------------------------------- archive --- */
@@ -586,7 +611,7 @@ function stopPool() { pool.on = false; pool.io?.disconnect(); }
 function route() {
   const h = location.hash.slice(1);
   const [tab, arg] = h.split("/");
-  const active = tab === "day" ? "archive" : tab === "domain" ? "domains" : (tab || "today");
+  const active = tab === "day" ? "archive" : (tab === "domain" || tab === "food") ? "domains" : (tab || "today");
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === active));
   shownIds.clear();
   window.scrollTo(0, 0);

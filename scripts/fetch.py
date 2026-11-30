@@ -39,6 +39,8 @@ KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 N_PICKS = 10            # top tier, gets Claude commentary
 N_MORE = 40             # worth-a-look tier
 N_SHORTLIST = 60        # what Claude chooses the top 10 from
+FIG_SCAN = 500          # how many top-ranked new papers are checked for a key figure
+FUND_SCAN = 120         # fundamentals candidates checked for a key figure
 WINDOW_BACK = 14        # days back from today (publication_date)
 WINDOW_FWD = 45         # print issues are often dated in the future
 SEEN_DAYS = 120
@@ -417,9 +419,15 @@ def daily(today, cfg):
     pool = sorted((it for it in general.values() if it["id"] not in seen), key=lambda x: -x["score"])
     print(f"  {n_raw} raw works, {len(everything)} research items, {len(pool)} not yet shown")
 
-    fundamentals = pick_diverse(sorted((it for it in general.values() if it["fs"] >= 8),
-                                       key=lambda x: -x["fs"]), 25, per_journal=4, per_domain=5)
+    # Figure-only feed: look for a key figure across a wide set of candidates,
+    # then choose Today and Fundamentals only from papers that have one.
+    fund_cands = sorted((it for it in general.values() if it["fs"] >= 8), key=lambda x: -x["fs"])[:FUND_SCAN]
+    attach_figures(pool[:FIG_SCAN] + fund_cands)
+    figpool = [it for it in pool if it.get("fig")]
+    fundamentals = pick_diverse([it for it in fund_cands if it.get("fig")], 25, per_journal=4, per_domain=5)
+    print(f"  figure pool: {len(figpool)} papers with figures; {len(fundamentals)} fundamentals with figures")
     update_domain_index(today, everything)
+    update_figure_archive(today, figpool + fundamentals)
     fetch_work_sources(today)
 
     day_path = os.path.join(DATA, "days", f"{today.isoformat()}.json")
@@ -428,7 +436,9 @@ def daily(today, cfg):
         # same-day rerun: keep the picks (commentary refers to them), refresh the extras
         existing["fundamentals"] = fundamentals
         existing["food"] = food
-        for lst in ("picks", "more", "shortlist"):
+        keep = {it["id"] for it in existing.get("picks", [])}
+        existing["more"] = pick_diverse(figpool, N_MORE, per_journal=4, per_domain=8, exclude=keep)
+        for lst in ("picks", "shortlist"):
             for it in existing.get(lst, []):
                 it.pop("fig", None)                  # refetch with current parser
                 fresh = everything.get(it["id"])
@@ -450,33 +460,33 @@ def daily(today, cfg):
         for p in f.get("picks", []):
             recent[p["d"]] = recent.get(p["d"], 0) + 1
 
-    picks = pick_diverse(pool, N_PICKS - 1, per_journal=2, per_domain=2)
+    picks = pick_diverse(figpool, N_PICKS - 1, per_journal=2, per_domain=2)
     taken = {p["id"] for p in picks}
     used_domains = {p["d"] for p in picks}
-    cand_domains = sorted({it["d"] for it in pool if it["d"] not in used_domains},
+    cand_domains = sorted({it["d"] for it in figpool if it["d"] not in used_domains},
                           key=lambda d: (recent.get(d, 0), d))
     wildcard = None
     for d in cand_domains:
-        wildcard = next((it for it in pool if it["d"] == d and it["id"] not in taken), None)
+        wildcard = next((it for it in figpool if it["d"] == d and it["id"] not in taken), None)
         if wildcard:
             break
     if wildcard:
         wildcard = dict(wildcard, wildcard=True)
         picks.append(wildcard)
         taken.add(wildcard["id"])
-    elif len(pool) > len(picks):
-        extra = pick_diverse(pool, 1, per_journal=3, per_domain=3, exclude=taken)
+    elif len(figpool) > len(picks):
+        extra = pick_diverse(figpool, 1, per_journal=3, per_domain=3, exclude=taken)
         picks += extra
         taken |= {e["id"] for e in extra}
 
-    more = pick_diverse(pool, N_MORE, per_journal=4, per_domain=8, exclude=taken)
-    shortlist_ids = [it["id"] for it in pick_diverse(pool, N_SHORTLIST, per_journal=4, per_domain=8)]
+    more = pick_diverse(figpool, N_MORE, per_journal=4, per_domain=8, exclude=taken)
+    shortlist_ids = [it["id"] for it in pick_diverse(figpool, N_SHORTLIST, per_journal=4, per_domain=8)]
     for it in picks:                      # the default picks are always candidates
         if it["id"] not in shortlist_ids:
             shortlist_ids.append(it["id"])
 
-    by_id = {it["id"]: it for it in pool}
-    attach_figures(picks + more + [by_id[i] for i in shortlist_ids if i in by_id] + fundamentals + food)
+    by_id = {it["id"]: it for it in figpool}
+    attach_figures(food)
     out = {
         "date": today.isoformat(),
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -814,6 +824,32 @@ def fetch_work_sources(today):
         print(f"  ! FSA alerts: {st}", file=sys.stderr)
     save(os.path.join(DATA, "work.json"), out)
     print(f"  work sources: {len(out['govuk'])} GOV.UK items, {len(out['alerts'])} FSA alerts")
+
+
+FIG_ARCHIVE_DAYS = 30
+FIG_ARCHIVE_CAP = 700
+
+
+def update_figure_archive(today, items):
+    """data/figures.json: every paper with a key figure from the last 30 days.
+    Feeds the endless figure stream after Today's picks and in Fundamentals."""
+    path = os.path.join(DATA, "figures.json")
+    arch = load(path, {"items": []})
+    cutoff = (today - dt.timedelta(days=FIG_ARCHIVE_DAYS)).isoformat()
+    have = {}
+    for it in arch.get("items", []):
+        if it.get("seen_on", "") >= cutoff:
+            have[it["id"]] = it
+    for it in items:
+        if it["id"] in have:
+            continue
+        slim = {k: v for k, v in it.items() if k != "score"}
+        slim["abstract"] = clip(slim.get("abstract", ""), 900)
+        slim["seen_on"] = today.isoformat()
+        slim["rank"] = it.get("score", 0)
+        have[it["id"]] = slim
+    ordered = sorted(have.values(), key=lambda x: (x.get("seen_on", ""), x.get("rank", 0)), reverse=True)
+    save(path, {"updated": today.isoformat(), "items": ordered[:FIG_ARCHIVE_CAP]})
 
 
 FORCE = {"on": False}
