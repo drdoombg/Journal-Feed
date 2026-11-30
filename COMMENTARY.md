@@ -14,6 +14,15 @@ part rules can't do: judgement.
    a tilt, not a filter: one great paper from a down-voted domain still beats
    a mediocre one from a favoured domain.
 4. From `shortlist`, choose the 10 papers most worth this reader's attention.
+   **The feed is figure-only.** Every paper you choose must have a `fig` object
+   whose `caption` is non-empty — a card without one, or with an unreadable
+   caption, cannot be explained and must not be picked. Choose exactly 10 that
+   meet this; only if fewer than 10 figure papers exist in the whole shortlist
+   do you pick fewer, and then say so in `taste`.
+   **Every chosen paper gets the full treatment**: a `notes` entry, a
+   `consolidation` entry and a `figure_notes` entry. A pick without all three
+   is not finished work — the app shows it as a bare card next to explained
+   ones, which is worse than not picking it.
 5. Write `data/commentary/<date>.json` (schema below), validate it, commit with
    message `commentary: <date>` and push to `main`. If the push is rejected,
    run `git pull --rebase` and push again.
@@ -125,7 +134,7 @@ forcing one.
 
 ## Validation before committing
 
-- `order` has exactly 10 ids, all present in `shortlist`, no duplicates.
+- `order` has exactly 10 ids, all present in `shortlist`, no duplicates, and every one has a `fig` with a non-empty caption.
 - Every id in `order` has a note.
 - `fundamentals.order` has 0–5 ids, all present in the `fundamentals` list, each with a note.
 - `foundation` is null, or its `built_from` ids all appear in today's file.
