@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-30",
+  "order": [
+    "W7240086488",
+    "W7239788027",
+    "W7239793200",
+    "W7168139124",
+    "W7214939133",
+    "W7240041087",
+    "W7128466625",
+    "W7239413984",
+    "W7239801591",
+    "W4292847479"
+  ],
+  "notes": {
+    "W7240086488": "Positively charged sub-nanometre COF channels transport cations, not anions: the condensed counter-ion layer inverts the wall's effective field and adds a second confinement region. Selectivity survives mixed salts, so the rule-of-thumb charge-exclusion design heuristic needs replacing.",
+    "W7239788027": "A transcription factor borrowed from a lichen fungus raises wheat plot yields 19-33% under water deficit, and rice and maize yields similarly, by coupling stress response to photosynthesis rather than trading one for the other. Multi-season durability is still open.",
+    "W7239793200": "Bogong moths read magnetic inclination to tell poleward from equatorward, adding a second compass to the stellar one already shown in this species. The inferred mechanism is light-dependent and likely radical-pair, so inclination sensing is not a vertebrate peculiarity.",
+    "W7168139124": "Coherent even-odd parity oscillations in two coupled minimal Kitaev chains, driven by tuning pairwise Majorana couplings and superconducting phase. Qubit-level control of a parity degree of freedom, not another zero-bias peak; topological protection remains contested.",
+    "W7214939133": "Phase-separating proteins plus a kinase-phosphatase cycle on a uniformly coated sphere break symmetry spontaneously and push the colloid at up to 100 um/s. Motility with no motor, no track and no built-in asymmetry; so far numerical, not experimental.",
+    "W7240041087": "The M8.8 Kamchatka rupture began in a rough fault zone, crept for ~50 s with scattered high-frequency radiation, then entered a smooth locked segment and slipped over 20 m. Roughness usually stops ruptures; here it started one.",
+    "W7128466625": "A 1.29 g flapping-wing robot hovers and tracks trajectories using only onboard IMU, optical flow and time-of-flight sensing, with centimetre accuracy, and flew outside a motion-capture arena. Removes the external-tracking dependence that has confined insect-scale flight to the lab; flight lasted 30 seconds.",
+    "W7239413984": "Intramuscular ceftriaxone given by paramedics a mean 37 minutes after contact did not reduce mortality versus placebo in 2048 adults with suspected sepsis. Suggests the benefit attributed to speed sits elsewhere; controls still got antibiotics on arrival.",
+    "W7239801591": "In 3.64 million Scandinavian births, prenatal ADHD medication showed no increased risk of neurodevelopmental disorders (weighted HR 1.05, 0.98-1.12), including second and third trimester exposure and single-drug analyses. Exposed pregnancies were only 0.2%, so rare outcomes stay imprecise.",
+    "W4292847479": "Across three experiments people underweight information discovered by someone else relative to identical information they found themselves, even when they watch the other person find it. Locates the failure of social learning in valuation rather than communication, which changes what interventions could fix."
+  },
+  "thread": "Four picks turn on constraint rather than ingredients: an inverted field inside a sub-nanometre pore flips ion selectivity, a reaction cycle on a featureless sphere creates a direction, a rough fault patch becomes a starter rather than a stopper, and coupling geometry alone sets a parity qubit's rotation. In each, boundary and cycle, not components, decide the outcome.",
+  "taste": null,
+  "fundamentals": {
+    "order": [
+      "W7161554268",
+      "W7220376616",
+      "W7118799519"
+    ],
+    "notes": {
+      "W7161554268": "Shifts: complex eigenvalues of Markov generators were read as generic relaxation spectra -> they are localized by the affinity and winding of nonequilibrium cycles. Oscillatory relaxation, autocorrelation and linear response become constrained by thermodynamic cycle structure rather than fitted.",
+      "W7220376616": "Shifts: active, chemically driven materials needed case-by-case constitutive laws -> a fluctuation-response theory covers activity and long-lived stress memory together. Puts cytoplasm and tissue rheology inside one response framework instead of separate phenomenologies.",
+      "W7118799519": "Shifts: Poissonian spectral statistics for generic integrable systems was a 1977 conjecture -> proved for the two-point density on three-dimensional tori. Settles a framing question about what integrability implies for quantum spectra."
+    }
+  },
+  "foundation": {
+    "title": "Boundaries and cycles, not components, set behaviour",
+    "principle": "A system's function is often fixed less by what it is made of than by the geometry that confines it and the driven cycle that runs through it. Counter-ion confinement inverts the electrostatic environment of a charged pore, so a cationic membrane selects cations: the wall's chemistry is unchanged, the boundary condition is not. A phosphorylation cycle acting on phase-separating protein near an isotropically coated sphere breaks symmetry and generates directed motion with no motor and no built-in asymmetry. In coupled Kitaev chains, rotations of the parity state are generated by coupling and phase, not by new material. The same reading applies to fault mechanics, where a rough patch triggers or terminates a rupture depending on what it connects to, and to any search for function in a parts list when the constraint is doing the work.",
+    "built_from": [
+      "W7240086488",
+      "W7214939133",
+      "W7168139124",
+      "W7240041087"
+    ],
+    "rests_on": [
+      "Turing (1952). The Chemical Basis of Morphogenesis",
+      "Onsager (1931). Reciprocal Relations in Irreversible Processes",
+      "Debye and Huckel (1923). Zur Theorie der Elektrolyte"
+    ],
+    "question": "Can the symmetry-breaking capacity of a confined driven system be bounded in advance from its geometry and cycle affinity alone, without simulating the dynamics?"
+  },
+  "consolidation": {
+    "W7240086488": {
+      "question": "Must a positively charged nanochannel transport anions, as classical charge exclusion predicts?",
+      "approach": "Ion transport measured through cationic covalent organic framework membranes with sub-one-nanometre channels, in single and mixed salts.",
+      "finding": "Selectivity reverses to cation transport; condensed counter-ions invert the wall field and create a secondary confinement region.",
+      "implication": "Gives a design route to selective membranes that hold selectivity under realistic mixed-salt separation conditions."
+    },
+    "W7239788027": {
+      "question": "Can drought resistance be raised in cereals without paying the usual yield penalty?",
+      "approach": "Heterologous expression of EpTFIIAg, an osmotic-stress transcription factor from a lichen mycobiont, in wheat, rice and maize.",
+      "finding": "Plot yields of five wheat cultivars rose 19.4-32.8% under water deficit; rice and maize per-plant yields rose 19.7-42.4%.",
+      "implication": "Partially uncouples stress response from biomass production, so the resistance-yield trade-off is not fixed."
+    },
+    "W7239793200": {
+      "question": "Do migratory Bogong moths have a magnetic sense in addition to their stellar compass?",
+      "approach": "Behavioural tests of directional choice under manipulated magnetic field inclination during migratory flight.",
+      "finding": "Moths distinguish poleward from equatorward by field inclination, consistent with a light-dependent radical-pair mechanism.",
+      "implication": "Inclination compasses are not confined to vertebrates; insects carry redundant celestial and magnetic references."
+    },
+    "W7168139124": {
+      "question": "Can a parity qubit built from minimal Kitaev chains be coherently controlled?",
+      "approach": "Two minimal Kitaev chains coupled through a central quantum dot, with superconducting phase and pairwise couplings tuned.",
+      "finding": "Coherent oscillations between even and odd parity states, with rotations set by coupling strength and phase.",
+      "implication": "Moves Majorana work from spectroscopic signatures toward qubit operations on a parity degree of freedom."
+    },
+    "W7214939133": {
+      "question": "Can biomolecular condensates move objects without motors or pre-built asymmetry?",
+      "approach": "Numerical model of phase-separating proteins in a kinase-phosphatase cycle with phosphatase anchored isotropically on a colloid.",
+      "finding": "A single condensate stabilises near the surface and pushes it, propelling micron colloids up to 100 micrometres per second.",
+      "implication": "Suggests a motor-free route to intracellular transport, robust to Brownian noise and external force."
+    },
+    "W7240041087": {
+      "question": "Did the 2025 Kamchatka Mw 8.8 earthquake begin in a rough fault zone, which usually stops ruptures?",
+      "approach": "Rupture imaging of the mainshock plus four Mw 7+ fore- and aftershocks to map seismic patches and radiation.",
+      "finding": "A sluggish ~50 s start with scattered high-frequency radiation, then over 20 m slip in the smoother adjacent segment.",
+      "implication": "Rough segments connected to locked smooth ones can seed giant ruptures, which hazard models rarely assume."
+    },
+    "W7128466625": {
+      "question": "Can an insect-scale flapping robot fly without external motion capture?",
+      "approach": "A 1.29 g robot integrating IMU, optical flow and time-of-flight sensing with onboard estimation and low-level control.",
+      "finding": "Centimetre-accurate hovering and trajectory tracking; a 30 s outdoor flight avoided obstacles and landed on a flower.",
+      "implication": "Removes the lab-tracking constraint that has kept microrobot flight from field tasks."
+    },
+    "W7239413984": {
+      "question": "Does giving antibiotics in the ambulance reduce death in suspected sepsis?",
+      "approach": "Factorial, placebo-controlled randomised trial, 2048 adults with suspected infection, fever and hypotension across four paramedic services.",
+      "finding": "Intramuscular ceftriaxone a median 37 minutes after paramedic contact did not lower hospital mortality versus placebo.",
+      "implication": "Shifts the sepsis time-to-antibiotics argument from minutes in transit to the rest of the care pathway."
+    },
+    "W7239801591": {
+      "question": "Does prenatal ADHD drug treatment raise the child's risk of neurodevelopmental disorders?",
+      "approach": "Register cohort of 3.64 million Scandinavian births, propensity score overlap weighted Cox models, pooled across three countries.",
+      "finding": "No increased risk for any exposure (weighted HR 1.05, 95% CI 0.98-1.12), nor by trimester or single drug.",
+      "implication": "Supports continuing treatment decisions in pregnancy on grounds other than neurodevelopmental risk."
+    },
+    "W4292847479": {
+      "question": "Why do people fail to learn from information that others have discovered?",
+      "approach": "Three experiments where two people independently learn facts and share them, varying how the information is transmitted.",
+      "finding": "Others' information is systematically underweighted, even when perfectly communicated or directly observed.",
+      "implication": "The barrier is valuation, not elicitation, so better communication alone will not fix social learning."
+    }
+  },
+  "figure_notes": {
+    "W7239788027": "Figure 1 walks from screen to mechanism: panel a ranks 25 lichen-fungus transcription factors by osmotic-stress induction, panel b places EpTFIIAg among plant homologues, and panels c-d show the yeast test, where expressing the fungal gene in a hog1-deletion strain restores growth on sorbitol while plant versions do not. Read left to right as selection, then proof that this particular homologue carries the activity.",
+    "W7168139124": "Figure 1 is the qubit's anatomy. Panel a shows four Majorana modes across two Kitaev chains with a central dot as the coupler and a superconducting segment fixing the phase. Panel b maps the even-parity manifold onto a Bloch sphere, with poles the even-even and odd-odd states. Panel c gives the spectra: near-degenerate at large detuning, splitting as coupling turns on, which is the control knob.",
+    "W7214939133": "Figure 1 shows why a uniformly coated sphere acquires a direction. In panel a, kinase phosphorylates sticky proteins to make them non-sticky, while phosphatase on the colloid surface restores stickiness locally, so condensate forms only near the sphere. Panels b-d trace the approach to steady state, where one stabilised droplet sits off-centre and pushes. Read it as a cycle creating asymmetry the geometry does not contain.",
+    "W7128466625": "Figure 1 is the engineering budget. Panels B-E compare the robot before and after integration and show the three stacked boards carrying IMU, microcontroller, and optical flow plus time-of-flight sensor on 1.29 g. Panel F is the enabling number: 46% more lift than the previous design, which is what buys the sensor payload. Panel G composites the outdoor flight, obstacle avoidance and landing."
+  }
+}
