@@ -26,7 +26,9 @@ import math
 import os
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -39,8 +41,14 @@ KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 N_PICKS = 10            # top tier, gets Claude commentary
 N_MORE = 40             # worth-a-look tier
 N_SHORTLIST = 60        # what Claude chooses the top 10 from
-FIG_SCAN = 500          # how many top-ranked new papers are checked for a key figure
-FUND_SCAN = 120         # fundamentals candidates checked for a key figure
+FIG_SCAN = 500          # how many top-ranked new papers may be checked for a key figure
+FIG_WANT = 200          # ...but stop once this many have one (enough for picks, more and shortlist)
+FUND_SCAN = 120         # fundamentals candidates that may be checked for a key figure
+FUND_WANT = 40          # ...stop once this many have one (25 are kept)
+FIG_WORKERS = 8         # papers checked in parallel (arXiv calls stay one at a time)
+FIG_RECHECK_DAYS = 7    # a paper with no figure is tried again after this many days
+FIG_KEEP_DAYS = 90      # figure-cache entries older than this are dropped
+FIG_CACHE_VER = 1       # bump when the figure parsers change, to refetch everything
 WINDOW_BACK = 14        # days back from today (publication_date)
 WINDOW_FWD = 45         # print issues are often dated in the future
 SEEN_DAYS = 120
@@ -422,7 +430,8 @@ def daily(today, cfg):
     # Figure-only feed: look for a key figure across a wide set of candidates,
     # then choose Today and Fundamentals only from papers that have one.
     fund_cands = sorted((it for it in general.values() if it["fs"] >= 8), key=lambda x: -x["fs"])[:FUND_SCAN]
-    attach_figures(pool[:FIG_SCAN] + fund_cands)
+    attach_figures(pool[:FIG_SCAN], want=FIG_WANT)
+    attach_figures(fund_cands, want=FUND_WANT)
     figpool = [it for it in pool if it.get("fig")]
     fundamentals = pick_diverse([it for it in fund_cands if it.get("fig")], 25, per_journal=4, per_domain=5)
     print(f"  figure pool: {len(figpool)} papers with figures; {len(fundamentals)} fundamentals with figures")
@@ -523,10 +532,49 @@ def daily(today, cfg):
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 REUSABLE = re.compile(r"^(cc[- ]?by|cc0|public[- ]domain|pd)", re.I)
-FIG_CACHE = {}
-HTTP_LAST = {"url": ""}
+FIG_CACHE = {}          # this run: id -> fig or None
+FIG_DISK = {"data": None}   # data/figcache.json, loaded lazily: id -> {"fig", "t", "v", "arxiv"}
 DEBUG = {"n": 0}
-FIG_STATS = {"epmc_id": 0, "epmc_fig": 0, "arxiv_try": 0, "arxiv_fig": 0, "pub_try": 0, "pub_fig": 0, "arxs_try": 0, "arxs_fig": 0}
+FIG_STATS = {"cached": 0, "epmc_id": 0, "epmc_fig": 0, "arxiv_try": 0, "arxiv_fig": 0, "pub_try": 0, "pub_fig": 0,
+             "arxs_try": 0, "arxs_fig": 0}
+STATS_LOCK = threading.Lock()
+ARXIV_LOCK = threading.Lock()   # arXiv asks for one request every few seconds, so never in parallel
+
+
+class _ThreadLast(threading.local):
+    """Final URL of the last http_get, kept per thread so parallel checks don't mix them up."""
+    def __init__(self):
+        self.url = ""
+
+    def __getitem__(self, k):
+        return getattr(self, k)
+
+    def __setitem__(self, k, v):
+        setattr(self, k, v)
+
+
+HTTP_LAST = _ThreadLast()
+
+
+def stat(key):
+    with STATS_LOCK:
+        FIG_STATS[key] += 1
+
+
+def fig_disk():
+    if FIG_DISK["data"] is None:
+        FIG_DISK["data"] = load(os.path.join(DATA, "figcache.json"), {})
+    return FIG_DISK["data"]
+
+
+def save_fig_cache(today):
+    """Keep figure results between days: the 59-day window means most papers
+    are the same as yesterday's, and checking them again is what made runs slow."""
+    disk = fig_disk()
+    cutoff = (today - dt.timedelta(days=FIG_KEEP_DAYS)).isoformat()
+    keep = {k: v for k, v in disk.items() if v.get("t", "") >= cutoff and v.get("v") == FIG_CACHE_VER}
+    save(os.path.join(DATA, "figcache.json"), keep)
+    print(f"  figure cache: {len(keep)} papers remembered")
 
 
 def http_get(url, accept=None, max_bytes=None):
@@ -706,56 +754,104 @@ def arxiv_search(title):
     return ""
 
 
-def attach_figures(items):
+def find_figure(it):
+    """Look for one paper's key figure. Returns (fig or None, arxiv id found or "")."""
+    fig, found_aid = None, ""
+    pmcid = find_pmcid(it) if it.get("d") not in ("Mathematics", "Physics", "Earth and space", "Computer science",
+                                               "Economics", "Business", "Humanities and arts", "Society and law") else ""
+    if pmcid:
+        stat("epmc_id")
+        fig = key_figure(pmcid)
+        if fig:
+            stat("epmc_fig")
+            fig["via"] = "Europe PMC"
+            fig["pmcid"] = pmcid
+    if not fig and it.get("arxiv"):
+        stat("arxiv_try")
+        with ARXIV_LOCK:
+            fig = arxiv_figure(it["arxiv"])
+        if fig:
+            stat("arxiv_fig")
+    if not fig:
+        stat("pub_try")
+        fig = publisher_figure(it)
+        if fig:
+            stat("pub_fig")
+    if not fig and not it.get("arxiv") and it.get("d") in ("Mathematics", "Physics", "Earth and space",
+                                                          "Computer science", "Engineering and technology",
+                                                          "Economics", "Cross-domain", "Chemistry"):
+        stat("arxs_try")
+        with ARXIV_LOCK:
+            aid = arxiv_search(it["title"])
+            if aid:
+                found_aid = aid
+                fig = arxiv_figure(aid)
+        if fig:
+            stat("arxs_fig")
+    if fig:
+        lic = it["license"].upper().replace("CC-", "CC ").replace("-", " ")
+        first = (it.get("authors") or ["Authors"])[0]
+        fig["credit"] = f"{first}{' et al.' if it.get('n_auth', 1) > 1 else ''}, {it['journal']} ({lic})"
+    return fig, found_aid
+
+
+def cached_figure(it, today_s):
+    """(hit, fig) from this run's cache or the on-disk cache."""
+    if it["id"] in FIG_CACHE:
+        return True, FIG_CACHE[it["id"]]
+    e = fig_disk().get(it["id"])
+    if not e or e.get("v") != FIG_CACHE_VER:
+        return False, None
+    if e.get("fig") is None:
+        age = (dt.date.fromisoformat(today_s) - dt.date.fromisoformat(e.get("t", "1970-01-01"))).days
+        if age >= FIG_RECHECK_DAYS:
+            return False, None                       # no figure last time; open full text may have appeared since
+    if e.get("arxiv") and not it.get("arxiv"):
+        it["arxiv"] = e["arxiv"]
+    fig = dict(e["fig"]) if e.get("fig") else None
+    FIG_CACHE[it["id"]] = fig
+    stat("cached")
+    return True, fig
+
+
+def attach_figures(items, want=None):
+    """Attach a key figure to each eligible item, checking several papers at
+    once. Items are taken in the given (rank) order; with `want`, stop once that
+    many of the items checked so far have a figure."""
+    today_s = dt.datetime.now(dt.timezone.utc).date().isoformat()
     n_try = n_ok = 0
+    eligible = []
     for it in items:
         if "fig" in it:
+            n_ok += 1
             continue
-        if not (it.get("oa") and REUSABLE.match(it.get("license") or "")):
-            continue
-        if it["id"] in FIG_CACHE:
-            fig = FIG_CACHE[it["id"]]
-        else:
-            n_try += 1
-            fig = None
-            pmcid = find_pmcid(it) if it.get("d") not in ("Mathematics", "Physics", "Earth and space", "Computer science",
-                                                       "Economics", "Business", "Humanities and arts", "Society and law") else ""
-            if pmcid:
-                FIG_STATS["epmc_id"] += 1
-                fig = key_figure(pmcid)
-                if fig:
-                    FIG_STATS["epmc_fig"] += 1
-                    fig["via"] = "Europe PMC"
-                    fig["pmcid"] = pmcid
-            if not fig and it.get("arxiv"):
-                FIG_STATS["arxiv_try"] += 1
-                fig = arxiv_figure(it["arxiv"])
-                if fig:
-                    FIG_STATS["arxiv_fig"] += 1
-            if not fig:
-                FIG_STATS["pub_try"] += 1
-                fig = publisher_figure(it)
-                if fig:
-                    FIG_STATS["pub_fig"] += 1
-            if not fig and not it.get("arxiv") and it.get("d") in ("Mathematics", "Physics", "Earth and space",
-                                                                  "Computer science", "Engineering and technology",
-                                                                  "Economics", "Cross-domain", "Chemistry"):
-                FIG_STATS["arxs_try"] += 1
-                aid = arxiv_search(it["title"])
+        if it.get("oa") and REUSABLE.match(it.get("license") or ""):
+            eligible.append(it)
+    batch = FIG_WORKERS * 6
+    with ThreadPoolExecutor(max_workers=FIG_WORKERS) as pool:
+        for start in range(0, len(eligible), batch):
+            if want and n_ok >= want:
+                break
+            chunk = eligible[start:start + batch]
+            todo, seen_ids = [], set()
+            for it in chunk:
+                hit, _ = cached_figure(it, today_s)
+                if not hit and it["id"] not in seen_ids:
+                    todo.append(it)
+                    seen_ids.add(it["id"])
+            for it, (fig, aid) in zip(todo, pool.map(find_figure, todo)):
+                n_try += 1
                 if aid:
                     it["arxiv"] = aid
-                    fig = arxiv_figure(aid)
-                    if fig:
-                        FIG_STATS["arxs_fig"] += 1
-            if fig:
-                lic = it["license"].upper().replace("CC-", "CC ").replace("-", " ")
-                first = (it.get("authors") or ["Authors"])[0]
-                fig["credit"] = f"{first}{' et al.' if it.get('n_auth', 1) > 1 else ''}, {it['journal']} ({lic})"
-            FIG_CACHE[it["id"]] = fig
-        if fig:
-            it["fig"] = fig
-            n_ok += 1
-    print(f"  figures: {n_ok} attached from {n_try} open-licence papers checked {FIG_STATS}")
+                FIG_CACHE[it["id"]] = fig
+                fig_disk()[it["id"]] = {"fig": dict(fig) if fig else None, "t": today_s, "v": FIG_CACHE_VER,
+                                        **({"arxiv": aid} if aid else {})}
+            for it in chunk:
+                fig = FIG_CACHE.get(it["id"])
+                if fig:
+                    it["fig"] = dict(fig)
+                    n_ok += 1
+    print(f"  figures: {n_ok} attached, {n_try} papers checked online {FIG_STATS}")
 
 
 # ---------------------------------------------------------- work sources ---
@@ -956,7 +1052,10 @@ def main():
     print(f"Journal Feed — {today}  (api key: {'yes' if KEY else 'no'})")
 
     if not a.skip_daily:
+        t0 = time.time()
         daily(today, cfg)
+        save_fig_cache(today)
+        print(f"  daily feed took {round((time.time() - t0) / 60, 1)} min")
 
     kinds = []
     if a.retro in ("monthly", "quarterly"):

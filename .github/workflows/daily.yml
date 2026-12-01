@@ -2,11 +2,9 @@ name: Daily feed
 
 on:
   schedule:
-    # GitHub sometimes drops scheduled runs, so try three times; later runs skip if today is already done.
-    # Midnight fetch with two backups, all before 02:00 UK time (UTC; 1h later in BST).
-    - cron: "5 0 * * *"
-    - cron: "41 0 * * *"
-    - cron: "23 1 * * *"
+    # One run at 07:00 UTC (07:00 UK time in winter, 08:00 in BST). The 07:00 Claude
+    # commentary task watches this run, or starts one itself if GitHub runs it late.
+    - cron: "0 7 * * *"
   workflow_dispatch:
     inputs:
       retro:
