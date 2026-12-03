@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-03",
+  "order": [
+    "W7168318301",
+    "W4411615666",
+    "W7154360327",
+    "W4415348755",
+    "W4407718331",
+    "W7207743737",
+    "W7164398445",
+    "W7117736005",
+    "W4416300375",
+    "W7172541920"
+  ],
+  "notes": {
+    "W7168318301": "Treats the space of decay rates and wavenumbers as a Minkowski plane, so causality becomes a light-cone rule on dispersion curves. Bounds on diffusivity, viscosity and where hydrodynamics fails then follow graphically. Assumes purely relaxational spectra.",
+    "W4411615666": "Maps 155 surface proteins per cell into a nanoscale proximity network read out by DNA sequencing rather than microscopy: >40,000 nodes and ~12,000 pairwise colocalisations per cell. Adds spatial organisation as a single-cell readout; limited to the plasma membrane for now.",
+    "W7154360327": "Recovers depth from how atoms interfere with the electron wave in a single scan, removing the tilt series that tomography needs. Picometre axial precision, checked against the 2.98 Å S–S spacing in MoS2. Low dose suits beam-sensitive 2D materials.",
+    "W4415348755": "A single 'foundation' neural quantum state learns across disorder realisations, making disorder averages cheap on large lattices. It finds a 2D quantum spin-glass phase where glassy order survives quantum fluctuations, unlike thermal ones. Variational evidence, not proof.",
+    "W4407718331": "A generative model learns where cells sit from spatial transcriptomics, then places dissociated single-cell RNA profiles back into tissue. It rebuilt a 1.2-million-cell brain atlas and flagged Parkinson's-model changes. Inferred positions are priors, not measurements.",
+    "W7207743737": "Widening xenon's recoil window to ~270 keV opens inelastic and effective-field-theory WIMP models. One 248 keV event gives 2.6σ global tension with background. Worth watching, but a single event at modest global significance is exactly where rare backgrounds hide.",
+    "W7164398445": "Compresses weak-lensing maps into seven information-optimal summaries mixing power spectrum and neural features, then runs simulation-based inference with systematics forward-modelled. S8 = 0.808 ± 0.017. A template for doing cosmology without a Gaussian likelihood.",
+    "W7117736005": "Splits information flow between coupled stochastic subsystems into an excess part, linked to 2-Wasserstein optimal transport, and a housekeeping part that sustains correlations. Gives tighter second-law-like bounds for Maxwell-demon-type feedback in Langevin systems. Theory only.",
+    "W4416300375": "An interpretable probabilistic profile of what distinguishes epitope-specific TCR repertoires, predicting cross-reactivity across epitope variants and MHC restriction. Relevant to vaccine, tumour-antigen and TCR-therapy design. Benchmarks use modest numbers of epitopes (14–98).",
+    "W7172541920": "Measures the radial acceleration relation in 130 HI-selected galaxies beyond the very local Universe: a0 = 1.50 × 10⁻¹⁰ m s⁻² with 0.096 dex scatter. Such tightness constrains dark-matter galaxy formation and MOND alike; selection effects remain the caveat."
+  },
+  "thread": "Three picks replace brute force with structure. The Lorentzian picture of relaxation and the optimal-transport view of information flow both turn dynamics into geometry, where bounds can be read off. DES's information-optimal compression and the foundation neural quantum state do the same computationally: find the low-dimensional object that carries what matters, then infer from it.",
+  "taste": "No votes recorded yet, so picks follow the default priorities; the shortlist was thin (22 papers, five domains) and astronomy-heavy.",
+  "fundamentals": {
+    "order": [
+      "W4417157603",
+      "W4415348755"
+    ],
+    "notes": {
+      "W4417157603": "Shifts: the only known universal electric-field spectrum in a collisionless plasma was the 1960s thermal-noise result for quiescent plasma → turbulence has its own universal Debye and sub-Debye spectrum, a 'final cascade'. This gives turbulent cascades in any collisionless plasma a common small-scale endpoint.",
+      "W4415348755": "Shifts: spin-glass order is fragile, destroyed by thermal fluctuations in two dimensions, with quantum stability unclear → in the 2D disordered Heisenberg model glassy order survives quantum fluctuations. Quantum and thermal noise act differently on frozen disorder, reframing where glassiness can exist."
+    }
+  },
+  "foundation": {
+    "title": "Causality and dissipation as geometry",
+    "principle": "Many limits on dynamics are geometric: once you find the right metric on the space of states or modes, constraints become distances and cones. The Lorentzian-relaxation paper equips the plane of decay rates and wavenumbers with a Minkowski metric, so causality is literally a light cone and bounds on viscosity or diffusivity are read off a diagram. The information-flow paper shows that the excess entropy cost of moving a probability distribution is a 2-Wasserstein distance, so second-law bounds for feedback become shortest-path statements. The same move underlies thermodynamic speed limits, information geometry in statistics, and natural-gradient learning in machine learning: choose the geometry that the physics respects, and inequalities become theorems about shapes.",
+    "built_from": [
+      "W7168318301",
+      "W7117736005"
+    ],
+    "rests_on": [
+      "Jordan, Kinderlehrer & Otto (1998). The variational formulation of the Fokker–Planck equation",
+      "Hiscock & Lindblom (1985). Generic instabilities in first-order dissipative relativistic fluid theories"
+    ],
+    "question": "Is there a single geometric structure that unifies relativistic causality bounds with thermodynamic speed limits in open quantum systems?"
+  },
+  "consolidation": {
+    "W7168318301": {
+      "question": "Is there a geometry hidden in the dispersion relations of relativistic dissipative theories?",
+      "approach": "Map the {iω, ik} plane onto Minkowski space and classify modes as timelike, spacelike or past-directed.",
+      "finding": "Causality forces dispersion curves to be spacelike, yielding universal bounds on diffusivity, viscosity and hydrodynamic validity in boosted frames.",
+      "implication": "Hard questions about causal, stable relativistic matter reduce to elementary geometry solvable by drawing."
+    },
+    "W4411615666": {
+      "question": "Can single-cell protein spatial organisation be measured at scale without optics?",
+      "approach": "Barcoded antibodies, rolling circle amplification and proximity ligation link neighbouring molecules; sequencing decodes the network.",
+      "finding": "155 membrane proteins, >40,000 nodes and ~12,000 pairwise colocalisations per cell, recovering known interactions.",
+      "implication": "Protein proximity becomes a sequencing readout, opening spatial biomarkers for immunology, oncology and cell therapy."
+    },
+    "W7154360327": {
+      "question": "Can 3D atomic positions be measured without tilt-series tomography and high dose?",
+      "approach": "Decode atom-induced interference in the electron exit-wave amplitude from a single ptychographic scan into depth contrast.",
+      "finding": "Full 3D coordinates with picometre axial precision; MoS2 S–S interlayer distance of 2.98 Å recovered.",
+      "implication": "Low-dose 3D atomic imaging of beam-sensitive, flexible 2D materials becomes routine."
+    },
+    "W4415348755": {
+      "question": "Does spin-glass order survive quantum fluctuations in the 2D disordered Heisenberg model?",
+      "approach": "Foundation neural-network quantum states compute disorder-averaged observables in one optimisation, plus large-spin semiclassics.",
+      "finding": "Between p≈0.2 and 0.8, magnetic order vanishes while the Edwards–Anderson parameter stays finite: a quantum spin glass.",
+      "implication": "Quantum fluctuations, unlike thermal ones, need not destroy glassiness in 2D; foundation models make disorder tractable."
+    },
+    "W4407718331": {
+      "question": "Can tissue architecture be reconstructed from dissociated single-cell expression?",
+      "approach": "LUNA, a generative model, learns spatial priors from spatial transcriptomics and positions cells from gene expression.",
+      "finding": "Reconstructed a 1.2-million-cell MERFISH atlas, generalised to unseen cell types and Parkinson's-model tissue.",
+      "implication": "Large existing scRNA-seq atlases can be given approximate spatial context retrospectively."
+    },
+    "W7207743737": {
+      "question": "Do WIMP models predicting high-energy nuclear recoils show up in LZ data?",
+      "approach": "Extend the recoil window to ~270 keV over 2.84 tonne-years and run profile likelihood tests across EFT and inelastic models.",
+      "finding": "One event at 248 ± 23 ± 23 keV; 2.6σ global (3.4σ local) tension with background-only.",
+      "implication": "A hint to test with more exposure and better rare-background models, not yet a detection."
+    },
+    "W7164398445": {
+      "question": "How much cosmological information can be extracted from DES Y3 lensing maps beyond the power spectrum?",
+      "approach": "Hierarchical information-theoretic compression to seven summaries plus simulation-based inference on Gower Street simulations.",
+      "finding": "S8 = 0.808 ± 0.017, Ωm = 0.325 ± 0.024, w < −0.766 under wCDM.",
+      "implication": "Map-level, likelihood-free inference with forward-modelled systematics is ready for Stage-IV surveys."
+    },
+    "W7117736005": {
+      "question": "How does information flow between subsystems decompose geometrically in overdamped Langevin dynamics?",
+      "approach": "Extend the excess/housekeeping decomposition from Markov jump systems and relate it to 2-Wasserstein distance.",
+      "finding": "Excess flow maps onto optimal transport between marginals; links to Koopman modes and Fisher information; generalised second laws.",
+      "implication": "Optimal transport becomes a working tool for thermodynamic limits of feedback and sensing in subsystems."
+    },
+    "W4416300375": {
+      "question": "What determines which TCRs recognise a given peptide–MHC epitope?",
+      "approach": "TCR specificity profiles: an interpretable probabilistic contrast of epitope-specific versus baseline repertoires, with AlphaFold3 structures.",
+      "finding": "Profiles predict cross-reactivity and show how specificity shifts with epitope sequence, binding mode and MHC restriction.",
+      "implication": "Interpretable specificity maps could guide TCR therapy safety screening and epitope selection."
+    },
+    "W7172541920": {
+      "question": "Do the baryonic Tully–Fisher and radial acceleration relations hold beyond the very local Universe?",
+      "approach": "130 HI-selected galaxies to z≈0.09 with resolved HI kinematics and baryonic mass profiles from MeerKAT surveys.",
+      "finding": "RAR a0 = (1.50 ± 0.05) × 10⁻¹⁰ m s⁻², scatter 0.096 dex; bTFR forward slope 3.72 ± 0.16.",
+      "implication": "Tight baryon–dynamics coupling persists with distance, sharpening tests of dark matter and modified gravity."
+    }
+  },
+  "figure_notes": {
+    "W7168318301": "Left: the plane is divided like a light cone; future timelike directions are decaying modes, past timelike are unstable, spacelike are evanescent. Right: diffusion (red) and KdV (blue) dispersion curves. Where a curve crosses a boosted observer's tilted axis, that observer sees a homogeneous mode — and for these acausal examples it grows.",
+    "W4411615666": "Panel a walks through the assay: cells are fixed, bound by barcoded antibodies, padlock probes copy each barcode, rolling circle amplification makes blobs, and linker oligos join neighbouring blobs. Panel b shows how a ligation records both partners' identities, so each sequenced read is an edge in the cell's protein network.",
+    "W4415348755": "A single horizontal axis: p, the fraction of antiferromagnetic bonds. Below about 0.2 the lattice is ferromagnetic; above about 0.8 antiferromagnetic. The middle band is the new result — no net magnetic order, yet a finite Edwards–Anderson parameter Q, meaning spins are frozen in random directions: a quantum spin glass.",
+    "W7154360327": "The figure sets out the physical principle: as the electron wave passes through atoms at different depths, each atom imprints interference on the exit-wave amplitude. Ptychography reconstructs that wave from a single scan, and the depth-dependent contrast is decoded into each atom's height, replacing tilting the sample.",
+    "W4407718331": "Left, a UMAP of 1,122-gene expression profiles from the mouse brain atlas, coloured by 338 cell subclasses: cells clustered by identity, with no positions. LUNA takes these profiles and generates coordinates, placing each cell into tissue architecture learned from spatial datasets. Compare the clustered input with the reconstructed anatomy.",
+    "W7207743737": "Predicted recoil energy spectra. Top: an inelastic interaction for a 1000 GeV WIMP; larger level splittings (200, 300 keV) push events to higher energy. Bottom: an elastic interaction for 50–1000 GeV WIMPs. Grey shading marks where detection efficiency drops below 50%, showing why widening the window matters.",
+    "W7164398445": "A plate diagram of the compression pipeline. The power spectrum is compressed first; each later data subset is compressed conditional on all summaries before it, shown by arrows and lightening shading. The result is a short vector of summaries that together keep nearly all the map's information for inference.",
+    "W7117736005": "Panel a separates information flow into an excess part, which changes correlation between subsystems, and a housekeeping part, which maintains it. Panel b turns this into two demons: each uses its share of information flow to make the other subsystem's apparent entropy production negative, bounded by the corresponding flow.",
+    "W4416300375": "Panel a shows a specificity profile for TCRs recognising the YF epitope, a visual of which receptor features mark binders. Panels b–d compare predictive AUC of the authors' TEMPO tool against others: retrained on the same data (98 epitopes) and on two external benchmarks (20 and 14 epitopes). Red points mark means.",
+    "W7172541920": "Four histograms describe the sample: redshift, stellar mass, inclination and near-infrared effective radius. Read it as a check on representativeness — redshifts reach about 0.09, masses span a broad range, and inclinations show which galaxies give reliable rotation velocities for the scaling relations."
+  }
+}
