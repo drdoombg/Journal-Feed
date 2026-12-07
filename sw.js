@@ -1,6 +1,6 @@
 // Shell cached for instant open; data is network-first so the feed is always fresh.
-const CACHE = "jf-shell-v12";
-const SHELL = ["./", "index.html", "style.css?v=11", "app.js?v=12", "journals.json", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"];
+const CACHE = "jf-shell-v13";
+const SHELL = ["./", "index.html", "style.css?v=11", "app.js?v=13", "journals.json", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

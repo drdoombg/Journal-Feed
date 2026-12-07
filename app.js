@@ -34,7 +34,13 @@ async function getJSON(url, opts) {
   if (!r.ok) throw new Error(r.status);
   return r.json();
 }
-const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+const fmtDate = d => {
+  if (!d) return "";
+  const m = /^(\d{4}-\d{2}-\d{2})(-.+)?$/.exec(d);
+  if (!m) return d;
+  const base = new Date(m[1] + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  return m[2] ? `${base} (${m[2].slice(1)})` : base;
+};
 const today = () => new Date().toISOString().slice(0, 10);
 
 function absFromIndex(inv) {
@@ -426,7 +432,7 @@ async function renderFund() {
     main.insertAdjacentHTML("beforeend", `<div class="label">${chosen.length ? "Other candidates" : "Foundational candidates"} <span class="n">nominated by rules, ${rest.length}</span></div>`);
     rest.forEach(it => main.append(card(it, { compact: true })));
   }
-  if (!cands.length && !up) main.insertAdjacentHTML("beforeend", `<div class="empty">No fundamentals scanned yet. They arrive with the next daily run.</div>`);
+  if (!cands.length && !fd) main.insertAdjacentHTML("beforeend", `<div class="empty">No fundamentals scanned yet. They arrive with the next daily run.</div>`);
 
   store.set("views", views);
   startFigureStream(it => (it.fs || 0) >= 8, `<div class="caught"><b>More foundational candidates</b>Papers with key figures from the last 30 days that the rules flagged as possibly foundational.</div>`);

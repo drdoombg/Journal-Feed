@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-07",
+  "order": [
+    "W7160405249",
+    "W7165356881",
+    "W7163176993",
+    "W7172542170",
+    "W7134229450",
+    "W7203713331",
+    "W7223988583",
+    "W7202417056",
+    "W7214648334",
+    "W7221820925"
+  ],
+  "notes": {
+    "W7160405249": "Encodes multiple behaviours into a microscopic machine's internal energy landscape so one global magnetic field drives different actions depending on state. Shows how autonomy can come from passive mechanical memory rather than external control. Demonstrated on simple magnetic prototypes.",
+    "W7165356881": "Adversarially tailored measurement errors as small as 0.23% falsely certify tens of entangled dimensions in purely classical light across up to 61 dimensions, worsening with dimensionality. High-dimensional quantum certification needs bounds that tolerate real hardware imperfections, not idealized projectors.",
+    "W7163176993": "Proves that any source-free evanescent vector wave—optical, magnetic, plasmonic or acoustic—is locked into right-handed chirality, with an exact upper bound C_q ≤ √(1 − η²). Unifies scattered surface-wave observations into one geometric law; engineered sources are needed to break it.",
+    "W7172542170": "Single-cell tracking of Chlamydomonas across channels, cavities and dumbbells separates steric contact from hydrodynamic wall coupling. Geometry alone switches bulk exploration into wall-orbiting or predictable compartment hopping, giving passive control over active suspensions. Tested in simple PDMS shapes.",
+    "W7134229450": "A warm cesium-vapor Raman memory filters 30 orthogonal temporal modes at 0.955 fidelity and compresses or stretches pulses tenfold. That turns one atomic cell into a programmable interface bridging GHz photonic emitters and MHz memories; full quantum-state storage benchmarks remain next.",
+    "W7203713331": "A minimal 2D dimerized lattice couples altermagnetic order, electric polarization and spin-polarized transport so flipping polarization with an electric field reconfigures all three. Offers a low-power, stray-field-free spintronic blueprint, though it is a mean-field model awaiting a real material.",
+    "W7223988583": "Across 12 extreme flares (seven X-class, five ≥M5.0) in two active regions, magnetic winding flux and strong polarity-inversion-line gradients consistently rose 3–5 hours before eruption. Adds concrete physical precursors for flare forecasting, though validated on only two active regions.",
+    "W7202417056": "Recasts the baryonic Tully–Fisher relation in cosmological variables and argues that periodic boundary conditions in simulations hide a Machian cosmic-boundary effect behind dark matter. High-redshift offsets lean toward its baryon-only prediction, though data at z ~ 2–5 remain sparse.",
+    "W7214648334": "Uses ram-pressure-bent radio jets in two cluster galaxies to infer transverse speeds of ~2000 km/s—velocity components spectroscopy cannot see at high redshift—via Mach-cone and Euler flow models. Extends 3D cluster dynamics beyond the local Universe, with model-dependent assumptions.",
+    "W7221820925": "Extracts faint (~1% optical flux) M-dwarf companion spectra in five binaries to measure exact dynamical masses, revealing a small systematic overestimate in standard single-lined methods from unmodelled secondary light biasing isochrone radii. Directly improves exoplanet host-star calibrations."
+  },
+  "thread": "Three picks let geometry do the work of a controller: multistable energy landscapes route one magnetic field into distinct motions, microfluidic walls steer active swimmers without changing their drive, and an interface alone locks evanescent waves into right-handed chirality. Two others share a sharper warning for inference—tiny unmodelled errors (0.23% in quantum measurements, 1% companion starlight in binaries) can systematically bias conclusions unless built into the model.",
+  "taste": "No votes recorded yet; today's shortlist had 16 figure papers across only two domains (Physics and Earth and space), so picks balance both.",
+  "fundamentals": {
+    "order": [
+      "W4392119777",
+      "W4404354782",
+      "W7154710623",
+      "W7213366643"
+    ],
+    "notes": {
+      "W4392119777": "Shifts: whether every compact orientable surface with boundary can be minimally embedded in the 3-ball (Fraser–Li, 2014) → proved affirmatively with area < 2π via equivariant eigenvalue optimization. Spectral maximization becomes a general engine for constructing minimal surfaces of arbitrary topology.",
+      "W4404354782": "Shifts: frustrated pyrochlore spin liquids discovered piecemeal model by model → a complete atlas of all classical spin liquids for the generic nearest-neighbor Hamiltonian, classified by emergent generalized Gauss's laws and multipole conservation. Gives frustrated magnetism a unified phase-space map.",
+      "W7154710623": "Shifts: open chemical reaction networks with ideal chemostats treated as an external idealization → derived as an asymptotic regime of finite closed networks under timescale and abundance separation. Grounds nonequilibrium chemical thermodynamics directly in closed-system physics.",
+      "W7213366643": "Shifts: stochastic clock precision limited by independent ticks whose timing errors add linearly → quantum-correlated ticks via emergent Pauli exclusion self-correct errors for exponential precision scaling. Timekeeping precision becomes a collective property of correlations between ticks."
+    }
+  },
+  "foundation": {
+    "title": "Boundaries and landscapes compute without a controller",
+    "principle": "When we design or model complex dynamics, we usually look for an active controller. Today's picks show how much work passive structure—boundary conditions and energy landscapes—does on its own. In the microscopic machines paper, sculpting multistable potential wells lets one uniform external field execute different functions depending on internal state. In microfluidic confinements, wall geometry alone switches swimming algae between bulk exploration, circular orbiting and compartment hopping. In evanescent waves, simply imposing exponential decay across an interface forces universal right-handed chirality across optics, acoustics and magnetism. The broader lesson is that constraints are not mere side conditions: they partition state space and select dynamical modes. The same principle governs epigenetic landscapes in development, passive-dynamic walking in robotics, and how architectural priors shape neural networks.",
+    "built_from": [
+      "W7160405249",
+      "W7172542170",
+      "W7163176993"
+    ],
+    "rests_on": [
+      "Waddington (1957). The Strategy of the Genes",
+      "Purcell (1977). Life at low Reynolds number",
+      "Hopfield (1982). Neural networks and physical systems with emergent collective computational abilities"
+    ],
+    "question": "How much adaptive behaviour in living cells and soft robots can be encoded purely in passive geometry and multistable landscapes before active feedback becomes unavoidable?"
+  },
+  "consolidation": {
+    "W7160405249": {
+      "question": "Can one external field drive multiple adaptive functions in microscopic machines?",
+      "approach": "Design multistable energy landscapes and symmetry-coupled degrees of freedom in magnetic microdevices.",
+      "finding": "Demonstrated bistable switching, directional environment displacement, and autonomous locomotion responding to neighbouring machines under one field.",
+      "implication": "Internal energy landscapes can replace complex external control, enabling autonomous microscopic machines."
+    },
+    "W7165356881": {
+      "question": "How fragile is high-dimensional entanglement certification to tiny measurement imperfections?",
+      "approach": "Construct adversarially tailored measurement deviations and test them experimentally with classical photonic spatial states up to 61 dimensions.",
+      "finding": "Measurement deviations as small as 0.23% falsely certified tens of entangled dimensions in separable classical states.",
+      "implication": "High-dimensional quantum benchmarks must replace idealized measurement assumptions with error-bounded certification protocols."
+    },
+    "W7163176993": {
+      "question": "Is spin-momentum locking in evanescent waves universal or specific to certain media?",
+      "approach": "Analyze arbitrary source-free evanescent vector fields with general spin-propagation alignment η = q̂·Ŝ.",
+      "finding": "Every evanescent vector field with spin has strictly right-handed chirality C_q > 0, bounded by C_q ≤ √(1 − η²).",
+      "implication": "Unifies chiral surface waves across optics, acoustics and magnetism; breaking right-handedness requires engineered sources."
+    },
+    "W7172542170": {
+      "question": "How do steric contact and hydrodynamics separate when microswimmers are geometrically confined?",
+      "approach": "Track individual Chlamydomonas cells in PDMS channels, cavities and dumbbells and compare with steric Active Brownian Particle simulations.",
+      "finding": "Channels show hydrodynamic speed-up near walls; cavities below 350 µm force wall orbiting; dumbbell dwell lengths are purely geometric.",
+      "implication": "Engineered channel geometry can passively sort or steer active biological suspensions without external fields."
+    },
+    "W7134229450": {
+      "question": "Can an atomic memory coherently filter, convert and bandwidth-match high-dimensional photonic temporal modes?",
+      "approach": "Shape control pulses in a warm cesium-vapor Raman quantum memory to address 30 orthogonal Hermite–Gaussian modes.",
+      "finding": "Achieved 0.955(7) five-dimensional filtering fidelity on 50 ns pulses plus tenfold bandwidth compression and expansion of 10 ns pulses.",
+      "implication": "Warm atomic memories can act as programmable interfaces linking mismatched GHz and MHz quantum network nodes."
+    },
+    "W7203713331": {
+      "question": "Can altermagnetic spin splitting and transport be switched directly by an electric field?",
+      "approach": "Formulate a minimal 2D dimerized lattice model coupling altermagnetic order, electric polarization and spin-polarized transport.",
+      "finding": "The three order parameters are dynamically entangled: reversing electric polarization necessarily reconfigures altermagnetic order and spin currents.",
+      "implication": "Provides a physical blueprint for low-power, stray-field-free spintronic logic and memory devices."
+    },
+    "W7223988583": {
+      "question": "Do magnetic topology precursors reliably signal extreme solar flares before onset?",
+      "approach": "Track winding flux, helicity and polarity-inversion-line (PIL) gradients in SDO/HMI vector magnetograms across NOAA AR 13664 and 13842.",
+      "finding": "Winding flux and strong PIL gradients consistently increased 3–5 hours before all 7 X-class and 5 ≥M5.0 flares, colocated with footpoints.",
+      "implication": "Thresholded PIL gradients and winding flux can sharpen short-term forecasting of extreme space-weather flares."
+    },
+    "W7202417056": {
+      "question": "Could flat galaxy rotation curves reflect a Machian cosmological boundary effect rather than dark matter or MOND?",
+      "approach": "Rewrite the baryonic Tully–Fisher relation in cosmic scales and compare its predicted redshift evolution against z ~ 2 and z ~ 5 observations.",
+      "finding": "Observed high-redshift offsets sit closer to a flat baryon-only Λ cosmology than standard MOND or ΛCDM, though data are limited.",
+      "implication": "Challenges periodic boundary conditions in cosmological simulations and proposes an observational redshift test of Machian dynamics."
+    },
+    "W7214648334": {
+      "question": "Can ram-pressure-bent radio jets measure transverse galaxy velocities in distant clusters?",
+      "approach": "Combine 6 GHz and 15 GHz VLA imaging of two narrow-angle-tail galaxies in cluster G165 with Mach-cone and Euler flow models.",
+      "finding": "Both galaxies show transverse speeds of ~2000 km/s; combined with −3300 km/s radial speed, the brightest galaxy is likely near core passage.",
+      "implication": "Narrow-angle-tail radio galaxies provide a practical ruler for 3D cluster merger dynamics beyond the local Universe."
+    },
+    "W7221820925": {
+      "question": "How accurate are standard mass estimates for low-mass M-dwarf stars in single-lined eclipsing binaries?",
+      "approach": "Use high-resolution spectroscopy and SVD cleaning to extract ~1% secondary signals in five EBLM binaries for absolute dynamical masses.",
+      "finding": "Single- and double-lined masses mostly agree within 1σ, but SB1 methods slightly overestimate mass because secondary light biases isochrone radii.",
+      "implication": "Calibrating out this subtle photometric bias improves mass–radius relations for M-dwarf exoplanet hosts."
+    }
+  },
+  "figure_notes": {
+    "W7160405249": "Panel (a) maps a single microdevice's configuration space: coloured surfaces are the designed energy landscape at each magnetic field, black arrows show gradients, and dashed lines track potential minima. Depending on its starting well, the exact same field sequence triggers no change (function 1), two-state switching (function 2), or a four-state cycle (function 3).",
+    "W7165356881": "Both panels plot the falsely certified Schmidt number K—how many entangled dimensions a naive test claims—against measurement error ε (a) at fixed dimension d and against d (b) at fixed ε. Vertical lines mark where K hits the dashed maximum K = d, showing that tiny errors completely saturate certification at high d.",
+    "W7163176993": "Panel (a) sketches a source-free evanescent wave travelling along ŷ while decaying into the interface along −x̂. Panel (b) plots chirality C_q against spin-orbit alignment η: every real evanescent wave sits inside the upper semicircle C_q ≤ √(1 − η²) with C_q > 0, never crossing into left-handed territory below zero.",
+    "W7172542170": "Tracks individual microswimmer xy trajectories sampled every 1/15 s inside three PDMS geometries: straight channels of width d (a), a circular cavity of diameter 2R (b), and a dumbbell (c). Comparing the paths visually shows wall alignment in channels, circular orbiting in tight cavities, and bottleneck-controlled hops between lobes.",
+    "W7134229450": "Overview of the cesium-vapor Raman memory acting as a temporal-mode hub. Incoming orthogonal Hermite–Gaussian light pulses are mapped onto an atomic spin wave via a two-photon transition; shaping the classical control beam then selects one mode, converts its waveform, or stretches its bandwidth to bridge broadband and narrowband nodes.",
+    "W7203713331": "Compares the undimerized reference (left, a–b) with the electrically driven dimerized state (right, c–d). Top panels map the four phases (PM, AFM, OO, AM) in the J–V plane around the working point (star); bottom panels show spin-split bands (solid red vs dashed blue) where dimerization opens gaps while preserving altermagnetic splitting.",
+    "W7223988583": "Panels (a) and (c) show full-region line-of-sight magnetograms for NOAA AR 13664 and AR 13842. Zoomed strips in (b) and (d) line up magnetic fields (left), UV flare ribbons at 1700 Å (centre) and hot coronal loops at 94 Å (right) across recurring X-class flares, anchoring where the topological precursors sit.",
+    "W7202417056": "Plots SPARC galaxies (red circles) on the baryonic Tully–Fisher relation recast in cosmological variables. The dashed line marks Newtonian scaling (M_bar ∝ V²) at high speeds, the dotted line marks the deep-MOND slope (M_bar ∝ V⁴) at low speeds, and the blue curve interpolates across a 15 kpc transition radius.",
+    "W7214648334": "False-colour JWST NIRCam image of galaxy cluster G165 overlaid with VLA radio contours—6 GHz C-band in pink and 15 GHz Ku-band in teal, stepping up by factors of two from 3σ. The radio contours trace the swept-back narrow-angle tails bending southwest away from the cluster centre, from which transverse speeds are inferred.",
+    "W7221820925": "Walks through singular value decomposition on one spectral chunk. The top trace is an observed spectrum, followed by its leading principal components capturing the bright primary star. Once the first 2–3 primary components are subtracted, the cleaned residual removes the dominant absorption lines so the faint 1% companion spectrum can be extracted."
+  }
+}
