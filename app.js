@@ -19,6 +19,7 @@ const store = {
 let votes = store.get("votes", {});   // id -> {v, d, issn, t}
 let saved = store.get("saved", {});   // id -> item
 let views = store.get("views", {});   // domain -> count (for under-explored weighting)
+let editorial = store.get("editorial", true); // true = AI commentary & sorting, false = raw rules-ranked feed
 
 /* ------------------------------------------------------------ helpers -- */
 let CFG = { domains: {}, journals: [] };
@@ -262,7 +263,9 @@ async function syncVotes(manual) {
 async function loadDay(date) {
   const day = await getJSON(date ? `data/days/${date}.json` : "data/latest.json", { cache: "no-store" });
   let com = null;
-  try { com = await getJSON(`data/commentary/${day.date}.json`, { cache: "no-store" }); } catch {}
+  if (editorial) {
+    try { com = await getJSON(`data/commentary/${day.date}.json`, { cache: "no-store" }); } catch {}
+  }
   let picks = day.picks;
   if (com) {
     const byId = {};
@@ -295,7 +298,7 @@ async function renderToday(date) {
     return;
   }
   const { day, com, picks, more } = data;
-  $("#sub").textContent = `${fmtDate(day.date)} · ${day.stats?.new ?? "?"} new papers scanned${com ? " · commentary ✓" : ""}`;
+  $("#sub").textContent = `${fmtDate(day.date)} · ${day.stats?.new ?? "?"} new papers scanned${!editorial ? " · raw" : com ? " · commentary ✓" : ""}`;
   main.innerHTML = "";
   if (com?.thread) {
     const t = document.createElement("div"); t.className = "thread";
@@ -397,11 +400,11 @@ async function renderFund() {
   main.innerHTML = `<div class="loader">Loading…</div>`;
   let day = null, com = null;
   try { day = await getJSON("data/latest.json", { cache: "no-store" }); } catch {}
-  if (day) { try { com = await getJSON(`data/commentary/${day.date}.json`, { cache: "no-store" }); } catch {} }
+  if (day && editorial) { try { com = await getJSON(`data/commentary/${day.date}.json`, { cache: "no-store" }); } catch {} }
   main.innerHTML = "";
 
   // "foundation" (current schema); "upstream" kept for older files
-  const fd = com?.foundation || (com?.upstream && { ...com.upstream, built_from: com.upstream.chain, rests_on: com.upstream.foundations });
+  const fd = editorial ? (com?.foundation || (com?.upstream && { ...com.upstream, built_from: com.upstream.chain, rests_on: com.upstream.foundations })) : null;
   if (fd?.principle) {
     const byId = {};
     for (const it of [...(day.shortlist || []), ...day.picks, ...(day.more || []), ...(day.fundamentals || [])]) byId[it.id] = it;
@@ -415,7 +418,7 @@ async function renderFund() {
       ${fd.rests_on?.length ? `<div class="sub2">Rests on</div><ul>${fd.rests_on.map(f => `<li><a href="${scholar(f)}" target="_blank" rel="noopener">${esc(f)}</a></li>`).join("")}</ul>` : ""}
       ${fd.question ? `<div class="q"><b>Open question</b>${esc(fd.question)}</div>` : ""}`;
     main.append(el);
-  } else {
+  } else if (editorial) {
     main.insertAdjacentHTML("beforeend", `<section class="foundation"><div class="kicker">Foundation</div><p style="color:var(--dim)">Today's foundation hasn't been written yet. Claude writes it each morning with the commentary.</p></section>`);
   }
 
@@ -642,6 +645,19 @@ $("#tabs").addEventListener("click", e => {
   if (b.dataset.tab === "today") route();
 });
 addEventListener("hashchange", route);
+
+const edToggle = $("#edToggle"), edLbl = $("#edLbl");
+if (edToggle) {
+  const syncEd = () => { edToggle.checked = editorial; if (edLbl) edLbl.textContent = editorial ? "Editorial" : "Raw"; };
+  syncEd();
+  edToggle.addEventListener("change", () => {
+    editorial = edToggle.checked;
+    store.set("editorial", editorial);
+    syncEd();
+    toast(editorial ? "Editorial on — AI sorting & commentary" : "Editorial off — raw feed");
+    route();
+  });
+}
 
 (async function boot() {
   try {
